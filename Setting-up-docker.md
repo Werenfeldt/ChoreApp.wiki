@@ -5,7 +5,7 @@
 
 !**Remember to put your own password in the connectionstring**!
 
-Server=localhost;Database=ProjectBank;User Id=sa;Password=[YourSuperCoolPassword]
+Server=127.0.0.1;Database=ChoreApp;User Id=sa;Password=[YourSuperCoolPassword]
 
 
 3. Inside VSCode navigate to ProjectBank/Server and write this: 
@@ -15,7 +15,7 @@ $connectionString = "Your Connectionstring from your connection_string file"
 ```
 
 ```powershell
-dotnet user-secrets set "ConnectionStrings:ProjectBank" "$connectionString"
+dotnet user-secrets set "ConnectionStrings:ChoreApp" "$connectionString"
 ```
 
 ```powershell
@@ -27,16 +27,16 @@ docker compose up
 
 5. Add a new connection: 
 > - Connection Type: Microsoft sql server
-> - Server: localhost
+> - Server: 127.0.0.1
 > - Auth type: SQL login
 > - User name: sa
 > - Password: Your Password
 
 6. Verify that you can open the connection. 
 
-7. In VSCode Open a new powershell, navigate to ProjectBank/Infrastructure and write:
+7. In VSCode Open a new powershell, navigate to ChoreApp/Infrastructure and write:
 ```powershell
-dotnet ef database update -s ../Server 
+dotnet ef database update -s ../Web 
 ```
 If it throws an error saying something like "the dotnet command doesnt exist" do this: 
 ```powershell
@@ -48,7 +48,7 @@ If it throws an error saying that the tool is outdated do this:
 dotnet tool update --global dotnet-ef
 ```
 
-8. In VSCode Open a new powershell, navigate to ProjectBank.Server and write:
+8. In VSCode Open a new powershell, navigate to ChoreApp.Web and write:
 ```powershell
 dotnet run
 ```
@@ -63,10 +63,10 @@ Our Entities are not correct so the tables have not migrated correctly.
 
 To start the database run: 
 ```powershell
-docker start bdsaproject_db_1
+docker start choreapp_db_1
 ```
 
 To stop the database run: 
 ```powershell
-docker stop bdsaproject_db_1
+docker stop choreapp_db_1
 ```
