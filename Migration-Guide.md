@@ -12,7 +12,6 @@ dotnet ef database update -s ../Web
 ```
 
 ## RollBack/Delete Migration 
-To delete a migration
 1. 
 
 ```powershell 
